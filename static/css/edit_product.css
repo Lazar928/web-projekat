@@ -1,0 +1,77 @@
+.edit-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2e8b57;
+    font-size: 32px;
+}
+
+.form-card {
+    background: #e8f4ee;
+    padding: 40px;
+    border-radius: 16px;
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+.form-group {
+    margin-bottom: 22px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #2e8b57;
+}
+
+.form-group input {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #dcdcdc;
+    font-size: 16px;
+    transition: 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: #2e8b57;
+    outline: none;
+}
+.form-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.btn-save {
+    background-color: #2e8b57;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-save:hover {
+    background-color: #256f46;
+    transform: translateY(-2px);
+}
+
+.btn-back {
+    background-color: white;
+    color: #2e8b57;
+    padding: 10px 18px;
+    border: 2px solid #2e8b57;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #2e8b57;
+    color: white;
+}

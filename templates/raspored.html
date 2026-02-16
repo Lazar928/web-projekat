@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/raspored.css') }}">
+
+<h1 class="dashboard-title">Kreiranje Rasporeda</h1>
+
+<div class="form-card">
+    <form method="POST">
+
+        <label>Radnik</label>
+        <select name="worker_id" required>
+            {% for worker in workers %}
+                <option value="{{ worker.id }}">{{ worker.ime }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Dan</label>
+        <select name="day" required>
+            <option>Ponedeljak</option>
+            <option>Utorak</option>
+            <option>Sreda</option>
+            <option>Četvrtak</option>
+            <option>Petak</option>
+            <option>Subota</option>
+            <option>Nedelja</option>
+        </select>
+
+        <label>Početak smene</label>
+        <input type="time" name="start_time" required>
+
+        <label>Kraj smene</label>
+        <input type="time" name="end_time" required>
+
+        <button type="submit" class="btn-save">Dodaj smenu</button>
+
+    </form>
+</div>
+
+<hr>
+
+<h2 class="dashboard-title">Postojeći Raspored</h2>
+
+<table class="products-table">
+    <thead>
+        <tr>
+            <th>Radnik</th>
+            <th>Dan</th>
+            <th>Smena</th>
+            <th>Akcija</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for row in schedule %}
+        <tr>
+            <td>{{ row.ime }}</td>
+            <td>{{ row.day }}</td>
+            <td>{{ row.shift }}</td>
+            <td>
+                <form action="/admin/raspored/delete/{{ row.id }}" 
+                    method="POST" 
+                    style="display:inline;">
+                <button type="submit" 
+                    class="btn-delete"
+                    onclick="return confirm('Da li ste sigurni da želite da obrišete smenu?')">
+                        Obriši
+                </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="back-wrapper">
+    <a href="/admin" class="btn-back">Nazad na Dashboard</a>
+</div>
+
+{% endblock %}

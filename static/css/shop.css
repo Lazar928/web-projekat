@@ -1,0 +1,88 @@
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.products-table th {
+    background-color: #2e8b57;
+    color: white;
+    padding: 12px;
+}
+
+.products-table td {
+    padding: 10px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.products-table tr:hover {
+    background-color: #f2f2f2;
+}
+
+.out-of-stock {
+    color: red;
+    font-weight: bold;
+}
+
+.dashboard-title {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #1e5837;
+}
+
+.btn-order {
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-order:hover {
+    background-color: #256f46;
+}
+
+.moje-porudzbine-title {
+    text-align: center;
+    margin-top: 40px;
+    color: #2e7d32;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.orders-table th {
+    background-color: #2e7d32;
+    color: white;
+    padding: 10px;
+}
+
+.orders-table td {
+    padding: 10px;
+    text-align: center;
+}
+
+.status {
+    padding: 5px 10px;
+    border-radius: 15px;
+    color: white;
+    font-weight: bold;
+}
+
+.status-pending {
+    background-color: orange;
+}
+
+.status-accepted {
+    background-color: green;
+}
+
+.status-rejected {
+    background-color: red;
+}

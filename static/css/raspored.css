@@ -1,0 +1,111 @@
+.dashboard-title {
+    text-align: center;
+    color: #2e6b4d;
+    margin-bottom: 30px;
+}
+
+.form-card {
+    max-width: 500px;
+    margin: 0 auto 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-card label {
+    font-weight: bold;
+    color: #2e6b4d;
+}
+
+.form-card input,
+.form-card select {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.btn-save {
+    margin-top: 10px;
+    padding: 10px;
+    background-color: #2e6b4d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-save:hover {
+    background-color: #24553d;
+}
+
+.products-table {
+    width: 80%;
+    margin: 0 auto 40px auto;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.products-table th {
+    background-color: #2e6b4d;
+    color: white;
+    padding: 10px;
+}
+
+.products-table td {
+    padding: 10px;
+    text-align: center;
+}
+
+.products-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+
+.btn-back {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: white;
+    color: #2e8b57;
+    border: 2px solid #2e8b57;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #2e8b57;
+    color: white;
+}
+
+.back-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.btn-delete {
+    padding: 6px 10px;
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-delete:hover {
+    background-color: #c9302c;
+}

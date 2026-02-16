@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_workers.css') }}">
+
+<h1 class="page-title">Pregled Radnika</h1>
+
+<div class="table-wrapper">
+    <table class="workers-table">
+        <thead>
+            <tr>
+                <th>Ime</th>
+                <th>Email</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for worker in workers %}
+            <tr>
+                <td>{{ worker.ime }}</td>
+                <td>{{ worker.email }}</td>
+                <td>
+                    <a href="/admin/delete-worker/{{ worker.id }}" 
+                       class="btn-delete"
+                       onclick="return confirm('Da li ste sigurni da želite da obrišete radnika?')">
+                        Obriši
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="back-wrapper">
+    <a href="/admin" class="btn-back">Nazad na Dashboard</a>
+</div>
+
+{% endblock %}

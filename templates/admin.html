@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+
+<h1 class="dashboard-title">Admin Dashboard</h1>
+
+<div class="admin-wrapper">
+
+    <div class="admin-card">
+        <h3>Kreiraj Nalog Radnika</h3>
+        <a href="/admin/create-worker" class="btn-admin">Kreiraj radnika</a>
+    </div>
+
+    <div class="admin-card">
+        <h3>Pogledaj Sve Radnike</h3>
+        <a href="/admin/workers" class="btn-admin">Pregled Radnika</a>
+    </div>
+
+    <div class="admin-card">
+        <h3>Magacin</h3>
+        <a href="/magacin" class="btn-admin">Pregled Magacina</a>
+    </div>
+
+    <div class="admin-card">
+        <h3>Porudzbine</h3>
+        <a href="/porudzbine" class="btn-admin">Pregled Porudzbina</a>
+    </div>
+
+    <div class="admin-card">
+        <h3>Raspored</h3>
+        <a href="/admin/raspored" class="btn-admin">Pregled Rasporeda</a>
+    </div>
+
+</div>
+
+{% endblock %}

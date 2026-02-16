@@ -1,0 +1,75 @@
+.page-title {
+    text-align: center;
+    margin-top: 30px;
+    color: #1e5837;
+}
+
+.table-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.workers-table {
+    width: 70%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.workers-table th {
+    background-color: #2e8b57;
+    color: white;
+    padding: 14px;
+    text-align: center;
+}
+
+.workers-table td {
+    padding: 14px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.workers-table tr:hover {
+    background-color: #f2f9f5;
+}
+
+.btn-delete {
+    background-color: #d9534f;
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-delete:hover {
+    background-color: #74231f;
+    transform: translateY(-20px);
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: white;
+    color: #2e8b57;
+    border: 2px solid #2e8b57;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #2e8b57;
+    color: white;
+}
+
+.back-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}

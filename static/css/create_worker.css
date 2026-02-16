@@ -1,0 +1,99 @@
+/* Wrapper za create worker */
+.worker-wrapper {
+    max-width: 600px;
+    margin: 80px auto;   /* CENTAR horizontalno + razmak */
+    text-align: center;
+}
+
+.worker-card {
+    background: #2e8b57;
+    padding: 45px;
+    border-radius: 18px;
+    box-shadow: 0 20px 45px rgba(0,0,0,0.07);
+}
+
+.worker-title {
+    font-size: 30px;
+    margin-bottom: 30px;
+    color: #2e8b57;
+}
+
+/* Forma */
+.worker-card .form-group {
+    margin-bottom: 20px;
+}
+
+.worker-card .form-input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    transition: 0.2s ease;
+}
+
+.worker-card .form-input:focus {
+    border-color: #2e8b57;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(46,139,87,0.15);
+}
+
+.worker-card {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 10px;
+}
+
+.btn-primary {
+    display: inline-block;
+    font-size: 20px;
+    margin-top: 15px;
+    margin-bottom: 15px;
+    padding: 12px 20px;
+    background-color: white;
+    color: #256f46;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s ease;
+    border: #2e8b57;
+}
+.btn-primary:hover {
+    background-color: #256f46;
+    transform: translateY(-2px);
+    color: white;
+    cursor: pointer;
+}
+
+.back-wrapper {
+    margin-top: 25px;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: white;
+    color: #2e8b57;
+    border: 2px solid #2e8b57;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #2e8b57;
+    color: white;
+}
+
+.form-input-first {
+    margin-top: 20px;
+}
+
+.form-error {
+    color: #ffffff;
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}

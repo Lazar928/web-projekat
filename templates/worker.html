@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/worker.css') }}">
+
+<h1 class="dashboard-title">Worker Dashboard</h1>
+
+<div class="worker-wrapper">
+
+    <div class="worker-card">
+        <h3>Magacin</h3>
+        <a href="{{ url_for('magacin') }}" class="btn-worker">
+            Pregled Magacina
+        </a>
+    </div>
+
+    <div class="worker-card">
+        <h3>Porudžbine</h3>
+        <a href="/porudzbine" class="btn-worker">
+            Pregled Porudžbina
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}

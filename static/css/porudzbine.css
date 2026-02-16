@@ -1,0 +1,105 @@
+.dashboard-title {
+    text-align: center;
+    margin: 30px 0;
+    color: #2e8b57;
+}
+
+.table-wrapper {
+    width: 90%;
+    margin: 0 auto 50px auto;
+}
+
+.orders-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.orders-table th,
+.orders-table td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+.orders-table th {
+    background-color: #f4f6f8;
+}
+
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: white;
+}
+
+.status-pending {
+    background-color: #f0ad4e;
+}
+
+.status-accepted {
+    background-color: #2e8b57;
+}
+
+.status-rejected {
+    background-color: #d9534f;
+}
+
+.btn-accept {
+    background-color: #2e8b57;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-right: 5px;
+}
+
+.btn-accept:hover {
+    background-color: #256f46;
+}
+
+.btn-reject {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.btn-reject:hover {
+    background-color: #c9302c;
+}
+
+.btn-back {
+    display: inline-block;
+    padding: 12px 20px;
+    background-color: white;
+    color: #2e8b57;
+    border: 2px solid #2e8b57;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+
+.btn-back:hover {
+    background-color: #2e8b57;
+    color: white;
+}
+
+.back-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.details-title {
+    text-align: center;
+    color: #2e8b57;
+    margin-bottom: 20px;
+}

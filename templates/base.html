@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zdravko</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+</head>
+<body>
+
+    {% if session.get("user_id") %}
+    <nav class="navbar">
+        <div class="nav-left">
+            <span class="brand">ZDRAVKO</span>
+        </div>
+        <div class="nav-right">
+            <span class="nav-user">
+                {{ session["ime"] }} ({{ session["role"] }})
+            </span>
+            <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+    </nav>
+    {% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="toast-container">
+                {% for category, message in messages %}
+                <div class="toast toast-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <div class="page-content">
+        {% block content %}{% endblock %}
+    </div>
+
+<script>
+    setTimeout(function() {
+        const toasts = document.querySelectorAll(".toast");
+        toasts.forEach(function(toast) {
+            toast.style.opacity = "0";
+            toast.style.transition = "0.5s";
+            setTimeout(function() {
+                toast.remove();
+            }, 500);
+        });
+    }, 2500);
+</script>
+
+</body>
+</html>

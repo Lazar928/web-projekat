@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/magacin.css') }}">
+
+<h1 class="page-title">Magacin</h1>
+
+<div class="table-wrapper">
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>Naziv</th>
+                <th>Opis</th>
+                <th>Cena</th>
+                <th>Količina</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.naziv }}</td>
+                <td>{{ product.opis }}</td>
+                <td>{{ product.cena }} RSD</td>
+                <td>{{ product.kolicina }}</td>
+                <td>
+                    <!-- EDIT mogu admin i worker -->
+                    <form action="/magacin/edit/{{ product.id }}" method="GET" style="display:inline;">
+                        <button type="submit" class="btn-edit">
+                            Izmeni
+                        </button>
+                    </form>
+                    <!-- DELETE samo admin -->
+                    {% if session["role"] == "admin" %}
+                        <form action="{{ url_for('delete_product', id=product.id) }}" 
+                            method="POST" 
+                            style="display:inline;"
+                            onsubmit="return confirm('Da li ste sigurni da želite da obrišete proizvod?')">
+
+                            <button type="submit" class="btn-delete">
+                                Obriši
+                            </button>
+
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="toast-container">
+                {% for category, message in messages %}
+                <div class="toast toast-{{ category }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+        </tbody>
+    </table>
+</div>
+
+<!-- ADD dugme samo admin -->
+{% if session["role"] == "admin" %}
+<div class="add-wrapper">
+    <a href="/magacin/add" class="btn-add">Dodaj Proizvod</a>
+</div>
+{% endif %}
+
+<div class="back-wrapper">
+    {% if session["role"] == "admin" %}
+        <a href="/admin" class="btn-back">Nazad na Dashboard</a>
+    {% elif session["role"] == "radnik" %}
+        <a href="/worker" class="btn-back">Nazad na Dashboard</a>
+    {% endif %}
+</div>
+
+{% endblock %}

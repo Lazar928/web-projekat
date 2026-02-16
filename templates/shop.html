@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/shop.css') }}">
+
+<h1 class="dashboard-title">Prodavnica</h1>
+
+<div class="table-wrapper">
+
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>Naziv</th>
+                <th>Opis</th>
+                <th>Cena</th>
+                <th>Količina</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for product in products %}
+            <tr>
+                <td>{{ product.naziv }}</td>
+                <td>{{ product.opis }}</td>
+                <td>{{ product.cena }} RSD</td>
+                <td>
+                    {% if product.kolicina > 0 %}
+                        {{ product.kolicina }}
+                    {% else %}
+                        <span class="out-of-stock">Nema na stanju</span>
+                    {% endif %}
+                </td>
+                <td>
+                     {% if product.kolicina > 0 %}
+                    <form action="/shop/poruci/{{ product.id }}" method="GET" style="display:inline;">
+                        <button class="btn-order">Poruči</button>
+                    </form>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+<br><br>
+<hr>
+
+<h2 class="dashboard-title">Moje Porudžbine</h2>
+
+<div class="table-wrapper">
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Proizvod</th>
+                <th>Količina</th>
+                <th>Ukupno</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in my_orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.naziv }}</td>
+                <td>{{ order.kolicina }}</td>
+                <td>{{ order.kolicina * order.cena }} RSD</td>
+
+                <td>
+                    <span class="status
+                        {% if order.status == 'pending' %}status-pending
+                        {% elif order.status == 'accepted' %}status-accepted
+                        {% elif order.status == 'rejected' %}status-rejected
+                        {% endif %}
+                    ">
+                        {{ order.status }}
+                    </span>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

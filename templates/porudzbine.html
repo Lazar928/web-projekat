@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/porudzbine.css') }}">
+
+<h1 class="dashboard-title">Porudžbine</h1>
+
+<div class="table-wrapper">
+
+    <table class="orders-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Kupac</th>
+                <th>Datum</th>
+                <th>Status</th>
+                <th>Akcija</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for order in orders %}
+            <tr>
+                <td>#{{ order.id }}</td>
+                <td>{{ order.ime }}</td>
+                <td>{{ order.datum }}</td>
+
+                <!-- STATUS SA BOJOM -->
+                <td>
+                    <span class="status 
+                        {% if order.status == 'pending' %}status-pending
+                        {% elif order.status == 'accepted' %}status-accepted
+                        {% elif order.status == 'rejected' %}status-rejected
+                        {% endif %}
+                    ">
+                        {{ order.status }}
+                    </span>
+                </td>
+
+                <!-- AKCIJE -->
+                <td>
+                    {% if order.status == 'pending' %}
+
+                    <form action="/porudzbine/prihvati/{{ order.id }}" method="POST" style="display:inline;">
+                        <button class="btn-accept">Prihvati</button>
+                    </form>
+
+                    <form action="/porudzbine/odbij/{{ order.id }}" method="POST" style="display:inline;">
+                        <button class="btn-reject">Odbij</button>
+                    </form>
+
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+
+    <hr style="margin:40px 0;">
+
+    <h2 class="details-title">Detalji Porudžbina</h2>
+
+    <div class="table-wrapper">
+
+        <table class="orders-table">
+            <thead>
+                <tr>
+                    <th>ID Porudžbine</th>
+                    <th>Proizvod</th>
+                    <th>Količina</th>
+                    <th>Cena po komadu</th>
+                    <th>Ukupna Cena</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order_items %}
+                <tr>
+                    <td>#{{ item.order_id }}</td>
+                    <td>{{ item.naziv }}</td>
+                    <td>{{ item.kolicina }}</td>
+                    <td>{{ item.cena }} RSD</td>
+                    <td>{{ item.cena * item.kolicina }} RSD</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<div class="back-wrapper">
+    <a href="/admin" class="btn-back">Nazad na dashboard</a>
+</div>
+
+{% endblock %}

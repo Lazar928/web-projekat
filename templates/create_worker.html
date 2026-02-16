@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<head>
+    <title>Zdravko</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/create_worker.css') }}">
+</head>
+
+<div class="worker-wrapper">
+    <h1 class="worker-title">Kreiranje radnika</h1>
+
+    <div class="worker-card">
+        <form method="POST">
+            <div class="form-group">
+                <input type="text" name="ime" placeholder="Ime radnika" class="form-input form-input-first" required>
+            </div>
+
+            <div class="form-group">
+                <input type="email" name="email" placeholder="Email radnika" class="form-input" required>
+            </div>
+
+            <div class="form-group">
+                <input type="password" name="lozinka" placeholder="Lozinka" class="form-input" required>
+            </div>
+
+            <button type="submit" class="btn-primary">
+                Kreiraj radnika
+            </button>
+        </form>
+
+        {% if message %}
+            <p class="form-error">{{ message }}</p>
+        {% endif %}
+        
+    </div>
+
+    <div class="back-wrapper">
+        <a href="/admin" class="btn-back">Nazad na dashboard</a>
+    </div>
+</div>
+
+{% endblock %}

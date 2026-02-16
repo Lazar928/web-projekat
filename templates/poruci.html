@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{{ url_for('static', filename='css/poruci.css') }}">
+
+<h1 class="dashboard-title">Poručivanje</h1>
+
+<div class="form-card">
+
+    <h3>{{ product.naziv }}</h3>
+    <p>Cena: {{ product.cena }} RSD</p>
+    <p>Dostupno: {{ product.kolicina }}</p>
+
+    <form method="POST" action="/shop/poruci/{{ product.id }}">
+        <input type="number" name="kolicina" min="1" max="{{ product.kolicina }}" required>
+
+        <button type="submit" class="btn-order">Potvrdi Porudžbinu</button>
+    </form>
+
+</div>
+
+<div class="back-wrapper">
+    <a href="/magacin" class="btn-back">Nazad na Shop</a>
+</div>
+
+{% endblock %}
